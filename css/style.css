@@ -355,6 +355,29 @@ img {
 .skills__bar.animate {
   width: var(--skill-width);
 }
+.skills__extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.skills__tag {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+background: rgba(139, 92, 246, 0.12);
+ border: 1.5px solid #8b5cf6;
+  color: #a78bfa; 
+  font-size: 0.95rem;
+  font-weight: var(--font-semi);
+   box-shadow: 0 4px 15px rgba(139, 92, 246, 0.35);
+     transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.skills__tag:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 22px rgba(139, 92, 246, 0.6); 
+}
+
 .skills__img {
   width: 100%;
   -o-object-fit: cover;
@@ -445,6 +468,20 @@ img {
 }
 
 /*============================CONTACT==========================*/
+.contact__container {
+   display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.contact__subtitle {
+  font-size: 1.25rem;
+  font-weight: var(--font-semi);
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+
 .contact__input {
   width: 100%;
   background: rgba(255, 255, 255, 0.08);
@@ -459,15 +496,42 @@ img {
 }
 .contact__input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(100, 150, 255);
+  box-shadow: 0 0 0 3px rgb(100, 150, 255, 035);
 }
 .contact__button {
-  display: block;
+  display: inline-block;
   border: none;
   outline: none;
   font-size: var(--normal-font-size);
   cursor: pointer;
-  margin: 0 auto;
+  margin: 0;
+}
+.contact__list {
+  list-style: none;
+  padding: 0;
+ display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 50px;
+}
+.contact__item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: var(--normal-font-size);
+  color: var(--text);
+}
+.contact__item svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.contact__item a {
+  text-decoration: none;
+  color: var(--text);
+  transition: color 0.25s ease;
+}
+.contact__item a:hover {
+  color: var(--accent);
 }
 
 /*============================FOOTER=============================*/
@@ -495,30 +559,67 @@ img {
 }
 
 /*===========================file thank-you=======================*/
+body.thankyou-page {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
 .thankyou {
+  max-width: 460px;
+  width: 100%;
+  margin: 80px auto;
   text-align: center;
-  padding: 40px;
+  padding: 48px 32px;
   background: white;
-  border-radius: 12px;
-  box-sizing: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+.thankyou__icon {
+  width: 64px;
+  height: 64px;
+  background-color: #dcfce7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+.thankyou__icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: #16a34a !important;
+  fill: none !important;
 }
 
 .thankyou h1 {
-  font-size: 32px;
-  margin-bottom: 10px;
+  font-size: 28px;
+  color: #111827;
+  margin-bottom: 12px;
 }
 
 .thankyou p {
-  color: #555;
-  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4b5563;
+  margin-bottom: 28px;
 }
 
 .thankyou a {
+  display: inline-block;
   text-decoration: none;
   color: white;
-  background: black;
-  padding: 10px 20px;
-  border-radius: 6px;
+  background: #111827;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+.thankyou a:hover{
+  background: #374151;
+  transform: translateY(-2px);
 }
 
 /*===================MEDIA QUERIES=============================*/
@@ -653,6 +754,11 @@ img {
     grid-template-columns: repeat(3, 1fr);
     -moz-column-gap: 2rem;
          column-gap: 2rem;
+  }
+  .contact__container {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: start;
   }
 }
 @media screen and (min-width: 992px) {
